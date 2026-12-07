@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>モルックのアプリ | ikegam1</title>
+<meta name="description" content="モルック（Mölkky）のためのアプリを作っています。スコア管理の Easy Molkky Score、YouTube Live 配信の Easy Molkky Live、練習記録の MOLKKY NOTE。すべて無料です。">
+<link rel="canonical" href="https://ikegam1.com/">
+
+<meta property="og:site_name" content="ikegam1">
+<meta property="og:title" content="モルックのアプリ | ikegam1">
+<meta property="og:description" content="モルック（Mölkky）のためのアプリを作っています。スコア管理・ライブ配信・練習記録。すべて無料です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikegam1.com/">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "モルックのアプリ | ikegam1",
+  "url": "https://ikegam1.com/",
+  "description": "モルック（Mölkky）のためのアプリ。スコア管理・ライブ配信・練習記録。",
+  "inLanguage": "ja",
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "Easy Molkky Score",
+      "url": "https://easy-molkky-score.ikegam1.com/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Easy Molkky Live",
+      "url": "https://easy-molkky-live.ikegam1.com/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "MOLKKY NOTE",
+      "url": "https://molkky-note.ikegam1.com/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --line: #e2e2e2;
+    --card: #fafafa;
+    --score: #1565c0;
+    --live: #c62828;
+    --note: #2e7d32;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --line: #2e3237;
+      --card: #1c1f23;
+      --score: #64b5f6;
+      --live: #ef9a9a;
+      --note: #81c784;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+    line-height: 1.75;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  h1 { font-size: 1.9rem; font-weight: 900; margin: 0 0 10px; letter-spacing: .02em; }
+  .lead { color: var(--muted); margin: 0; }
+
+  .app {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 22px 20px;
+    margin-top: 24px;
+  }
+  .app h2 { font-size: 1.25rem; margin: 0 0 4px; }
+  .app h2 a { color: inherit; text-decoration: none; }
+  .app h2 a:hover { text-decoration: underline; }
+  .app.score h2 { color: var(--score); }
+  .app.live h2 { color: var(--live); }
+  .app.note h2 { color: var(--note); }
+  .app .sub { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
+  .app p { margin: 0 0 12px; }
+  .app ul { margin: 0 0 14px; padding-left: 1.2em; }
+  .app li { margin-bottom: 2px; }
+
+  .tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 8px;
+    background: #f0a000;
+    color: #fff;
+  }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    font-size: .88rem;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  .links a:hover { border-color: var(--muted); }
+  .links a.primary { font-weight: 700; }
+  .app.score .links a.primary { color: var(--score); }
+  .app.live .links a.primary { color: var(--live); }
+  .app.note .links a.primary { color: var(--note); }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>モルックのアプリ</h1>
+    <p class="lead">
+      モルック（Mölkky）のためのアプリを作っています。<strong>どれも無料</strong>で使えます。
+    </p>
+  </header>
+
+  <main>
+
+    <section class="app score">
+      <h2><a href="https://easy-molkky-score.ikegam1.com/">Easy Molkky Score</a></h2>
+      <p class="sub">スコア管理 ／ Web・iPhone・Android</p>
+      <p>試合のスコアをかんたんに付けられます。50点ぴったりの計算も、バーストも、3連続ミスの失格も自動です。</p>
+      <ul>
+        <li>最大8人。チーム戦にも対応</li>
+        <li>通常試合・サバイバル・100均（表裏2セット）・セルフ練習</li>
+        <li>セット制（1・2・3・5・7・10・11先取など）</li>
+        <li>試合結果の保存と、個人別の成績</li>
+      </ul>
+      <p class="links">
+        <a class="primary" href="https://easy-molkky-score.ikegam1.com/">ブラウザで使う</a>
+        <a href="https://easy-molkky-score.ikegam1.com/guide.html">ルールと使い方</a>
+        <a href="https://play.google.com/store/apps/details?id=jp.ikegam1.simple_molkky_score">Google Play</a>
+        <a href="https://apps.apple.com/us/app/easy-molkky-score/id6808499633">App Store</a>
+      </p>
+    </section>
+
+    <section class="app live">
+      <h2><a href="https://easy-molkky-live.ikegam1.com/">Easy Molkky Live</a></h2>
+      <p class="sub">ライブ配信 ／ Web・iPhone・Android</p>
+      <p>試合の映像にスコアを重ねて、そのまま YouTube Live へ配信できます。カメラとスコアを別々に用意する必要はありません。</p>
+      <ul>
+        <li>カメラ映像 + スコア表示を焼き込んで配信</li>
+        <li>スコアの付け方は Easy Molkky Score と同じ</li>
+        <li>配信せずに手元へ録画するだけでも使えます</li>
+      </ul>
+      <p class="links">
+        <a class="primary" href="https://easy-molkky-live.ikegam1.com/">ブラウザで使う</a>
+        <a href="https://easy-molkky-live.ikegam1.com/guide.html">使い方</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ikegam1.easy_molkky_live">Google Play</a>
+        <a href="https://apps.apple.com/jp/app/id6810984291">App Store</a>
+      </p>
+    </section>
+
+    <section class="app note">
+      <h2><a href="https://molkky-note.ikegam1.com/">MOLKKY NOTE</a><span class="tag">開発中</span></h2>
+      <p class="sub">練習記録 ／ Web</p>
+      <p>日々の練習を日記のように残して、大会の成績もまとめておけます。練習会を探したり、モルック仲間とつながることもできます。</p>
+      <ul>
+        <li>練習の記録と振り返り</li>
+        <li>大会の成績</li>
+        <li>練習会探し</li>
+      </ul>
+      <p class="links">
+        <a class="primary" href="https://molkky-note.ikegam1.com/">ブラウザで使う</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      モルックはフィンランド生まれのスポーツです。木の棒（モルック）を投げて、
+      数字の書かれたピン（スキットル）を倒し、<strong>ちょうど50点</strong>を目指します。
+    </p>
+    <p>
+      お問い合わせは <a href="https://easy-molkky-live.ikegam1.com/support.html">サポートページ</a> からどうぞ。
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
